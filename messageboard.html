@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MessageBoard DApp</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.8.0/web3.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 MessageBoard DApp</h1>
+            <p>基于以太坊 Sepolia 测试网的留言板</p>
+        </div>
+
+        <div class="network-info">
+            <strong>📡 网络:</strong> Ethereum Sepolia Testnet
+            <br>
+            <strong>⛽ Gas费用:</strong> 请确保钱包有足够的 SepoliaETH
+        </div>
+
+        <!-- 钱包连接部分 -->
+        <div class="wallet-section">
+            <div class="section-title">🔗 钱包连接</div>
+            <button id="connectBtn" onclick="connectWallet()">连接以太坊钱包</button>
+            <button id="detectBtn" onclick="detectWallets()"
+                style="background: linear-gradient(45deg, #4CAF50, #45a049);">检测可用钱包</button>
+            <div id="walletStatus" class="status info">请先连接以太坊兼容钱包 (MetaMask, Trust Wallet, Coinbase Wallet 等)</div>
+            <div id="walletList" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- 合约配置部分 -->
+        <div class="contract-section">
+            <div class="section-title">📋 合约配置</div>
+            <div class="input-group">
+                <label for="contractAddress">合约地址:</label>
+                <input type="text" id="contractAddress" placeholder="输入你的合约地址 (0x...)">
+            </div>
+            <button onclick="setContract()">设置合约</button>
+            <div id="contractStatus" class="status info">请输入合约地址</div>
+        </div>
+
+        <!-- 发送留言部分 -->
+        <div class="message-section">
+            <div class="section-title">💬 发送留言</div>
+            <div class="input-group">
+                <label for="messageInput">留言内容:</label>
+                <textarea id="messageInput" rows="3" placeholder="输入你的留言..."></textarea>
+            </div>
+            <button onclick="leaveMessage()" id="sendBtn" disabled>发送留言</button>
+            <div id="sendStatus"></div>
+        </div>
+
+        <!-- 查询留言部分 -->
+        <div class="query-section">
+            <div class="section-title">🔍 查询留言</div>
+            <div class="input-group">
+                <label for="queryAddress">查询地址:</label>
+                <input type="text" id="queryAddress" placeholder="输入地址 (0x...) 或留空查询自己的留言">
+            </div>
+            <button onclick="queryMessages()" id="queryBtn" disabled>查询留言</button>
+            <button onclick="queryMyMessages()">查询我的留言</button>
+            <div id="queryStatus"></div>
+            <div id="messagesList" class="messages-list" style="display: none;"></div>
+        </div>
+    </div>
+</body>
+
+</html>
