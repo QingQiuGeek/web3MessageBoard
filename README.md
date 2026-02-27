@@ -4,8 +4,6 @@ MetaMask 出于安全考虑，禁止在 file:// 协议（直接双击打开 HTML
 
 方法： VS Code 安装 "Live Server" 插件 -> 右键 HTML 文件 -> 选择 "Open with Live Server"。地址栏会变成 http://127.0.0.1:5500/...
 
-![](https://github.com/QingQiuGeek/web3MessageBoard/raw/main/img/image-2.png)
-
 ![](/img/image.png)
 
 ![](/img/image-1.png)
